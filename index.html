@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8dfc8">
+  <title>Queen Nyx — Chess</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">♛</div>
+      <div><div class="brand-title">QUEEN NYX</div><div class="brand-sub">THE CHESS REALM</div></div>
+      <div class="top-spacer"></div>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫</button>
+      <button class="icon-btn" id="flipBtn" aria-label="Flip board">⇅</button>
+      <button class="profile-chip" id="profileOpen"><span id="profileAvatar">♘</span><span id="profileName">PLAYER</span><b id="profileElo">1200</b></button>
+    </header>
+
+    <main class="layout">
+      <aside class="left-column">
+        <section class="panel mode-panel">
+          <div class="section-kicker">YOUR REALM</div>
+          <h2>Choose your path</h2>
+          <button class="mode-btn active" data-mode="assistant"><span>♟</span><span><b>Chess Assistant</b><small>Play and explore freely</small></span></button>
+          <button class="mode-btn" data-mode="bot"><span>⚔</span><span><b>Play vs Bot</b><small>Classic chess opponent</small></span></button>
+          <button class="mode-btn" data-mode="gpt"><span>✦</span><span><b>Play vs GPT</b><small>Unpredictable rival</small></span></button>
+          <button class="mode-btn" data-mode="black_queen"><span>♛</span><span><b>Black Queen</b><small>Face Queen Nyx</small></span></button>
+          <button class="mode-btn" data-mode="coach"><span>🎓</span><span><b>Chess Academy</b><small>Learn step by step</small></span></button>
+          <div class="divider"></div>
+          <label class="field-label" for="difficulty">OPPONENT STRENGTH</label>
+          <select id="difficulty" class="select"><option>BEGINNER</option><option selected>EASY</option><option>MEDIUM</option><option>HARD</option><option>EXPERT</option></select>
+          <div class="hint" id="difficultyHint">Easy · a friendly opponent that makes occasional mistakes.</div>
+          <button class="primary-btn full" id="newGameBtn">NEW GAME</button>
+        </section>
+        <section class="panel mini-panel">
+          <div class="section-kicker">YOUR PROGRESS</div>
+          <div class="progress-row"><span>Achievements</span><b id="achievementCount">0 / 12</b></div>
+          <div class="progress-track"><i id="achievementProgress"></i></div>
+          <button class="text-btn" id="achievementsBtn">VIEW ACHIEVEMENTS →</button>
+        </section>
+      </aside>
+
+      <section class="board-column">
+        <div class="match-strip panel">
+          <div class="opponent-avatar" id="opponentAvatar">♜</div>
+          <div class="match-person"><b id="opponentName">QUEEN NYX</b><small id="opponentMeta">OPPONENT · 1500 ELO</small></div>
+          <div class="vs">VS</div>
+          <div class="match-person you"><b id="youName">PLAYER</b><small id="youMeta">YOU · 1200 ELO</small></div>
+          <div class="you-avatar" id="youAvatar">♘</div>
+        </div>
+        <div class="board-wrap">
+          <div class="board-coords left-coords" id="rankCoords"></div>
+          <div class="chessboard" id="board" role="grid" aria-label="Chess board"></div>
+          <div class="board-coords bottom-coords" id="fileCoords"></div>
+        </div>
+        <div class="board-footer">
+          <div class="status-pill"><i class="status-dot"></i><span id="statusText">White to move</span></div>
+          <div class="board-actions"><button class="small-btn" id="undoBtn">↶ UNDO</button><button class="small-btn" id="drawBtn">½ DRAW</button><button class="small-btn" id="resignBtn">RESIGN</button></div>
+        </div>
+        <div class="panel moves-panel">
+          <div class="panel-heading"><div><div class="section-kicker">GAME RECORD</div><h3>Move history</h3></div><span class="move-count" id="moveCount">0 MOVES</span></div>
+          <div class="move-list" id="moveList"><span class="empty-state">Your first move will appear here.</span></div>
+        </div>
+      </section>
+
+      <aside class="right-column">
+        <section class="character-card panel" id="characterCard">
+          <div class="character-stage">
+            <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div>
+            <div class="queen-art" id="queenArt"><div class="crown">♛</div><div class="hair"></div><div class="face"><span class="eyes">•　•</span><span class="mouth"></span></div><div class="body-art"></div></div>
+          </div>
+          <div class="character-label"><span class="online-dot"></span><span id="characterName">QUEEN NYX</span><span class="character-tag">ROYAL RIVAL</span></div>
+          <div class="speech" id="speechText">The board is yours. Make your move, and let us see what you can do.</div>
+          <div class="typing-dots"><i></i><i></i><i></i></div>
+        </section>
+        <section class="panel analysis-panel">
+          <div class="panel-heading"><div><div class="section-kicker">POSITION INSIGHT</div><h3>Move analysis</h3></div><span class="analysis-icon">⌁</span></div>
+          <div class="eval-row"><span>POSITION</span><b id="evalLabel">EQUAL</b><span id="evalScore">+0.0</span></div>
+          <div class="eval-bar"><i id="evalBar"></i></div>
+          <div class="rating-box"><span class="rating-stars" id="ratingStars">☆☆☆☆☆</span><b id="ratingText">Waiting for a move</b></div>
+          <p class="analysis-copy" id="analysisCopy">Play a move to receive a quick positional note.</p>
+        </section>
+        <section class="panel coach-panel" id="coachPanel">
+          <div class="section-kicker">ROOK'S CHESS ACADEMY</div>
+          <div class="coach-head"><div class="rook-avatar">♜</div><div><b>ROOK</b><small>YOUR CHESS COACH</small></div><span id="lessonNumber">01 / 08</span></div>
+          <h3 id="lessonTitle">The six chess pieces</h3>
+          <p id="lessonText">Learn how each piece moves. Select a lesson move on the board to continue.</p>
+          <button class="text-btn" id="nextLessonBtn">NEXT LESSON →</button>
+        </section>
+      </aside>
+    </main>
+    <footer>QUEEN NYX WEB EDITION <span>·</span> BUILT FOR THE CHESSBOARD</footer>
+  </div>
+
+  <dialog id="profileDialog" class="modal">
+    <form method="dialog" id="profileForm">
+      <div class="modal-head"><div><div class="section-kicker">PLAYER IDENTITY</div><h2>Your profile</h2></div><button class="close-btn">×</button></div>
+      <label class="field-label">DISPLAY NAME</label><input id="nameInput" maxlength="18" class="text-input" value="Player">
+      <label class="field-label">AVATAR</label><div class="avatar-picker" id="avatarPicker"></div>
+      <p class="hint">Your profile and progress are saved on this device.</p>
+      <button class="primary-btn full" id="saveProfileBtn">SAVE PROFILE</button>
+    </form>
+  </dialog>
+  <dialog id="achievementsDialog" class="modal">
+    <div class="modal-head"><div><div class="section-kicker">COLLECTION</div><h2>Achievements</h2></div><button class="close-btn">×</button></div>
+    <div id="achievementList" class="achievement-list"></div>
+  </dialog>
+  <dialog id="resultDialog" class="modal result-modal">
+    <div class="result-crown">♛</div><div class="section-kicker">THE MATCH IS OVER</div><h2 id="resultTitle">CHECKMATE</h2><p id="resultText"></p><button class="primary-btn full" id="playAgainBtn">PLAY AGAIN</button>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
